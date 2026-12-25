@@ -1,0 +1,34 @@
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int eraseOverlapIntervals(vector<vector<int>>& intervals) {
+    sort(intervals.begin(), intervals.end(),
+         [](const vector<int>& a, const vector<int>& b) {
+             return a[1] < b[1];
+         });
+
+    int count = 0;
+    int lastEnd = INT_MIN;
+
+    for (auto& interval : intervals) {
+        if (interval[0] >= lastEnd) {
+            lastEnd = interval[1];
+        }
+        else {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+int main() {
+    vector<vector<int>> intervals = {
+        {1, 2}, {2, 3}, {3, 4}, {1, 3}
+    };
+
+    cout << eraseOverlapIntervals(intervals);
+
+    return 0;
+}
